@@ -96,6 +96,8 @@
 .cloud {
 	background-color: #fff;
 	background-image: linear-gradient(to bottom, #fff 5%, #f1f1f1 100%);
+	color-scheme: only light;
+	forced-color-adjust: none;
 
 	-webkit-border-radius: 100px;
 	-moz-border-radius: 100px;

@@ -1,4 +1,8 @@
 @charset "UTF-8";
+:root {
+  color-scheme: only light;
+}
+
 /*!
  * animate.css -https://daneden.github.io/animate.css/
  * Version - 3.7.2
@@ -4057,6 +4061,8 @@
 .cloud {
   background-color: #fff;
   background-image: linear-gradient(to bottom, #fff 5%, #f1f1f1 100%);
+  color-scheme: only light;
+  forced-color-adjust: none;
   border-radius: 100px;
   -webkit-box-shadow: 0 8px 5px rgba(0, 0, 0, 0.1);
   box-shadow: 0 8px 5px rgba(0, 0, 0, 0.1);

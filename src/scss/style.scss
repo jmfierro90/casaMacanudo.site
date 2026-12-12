@@ -6,6 +6,10 @@
 @import 'cocina';
 @import 'patio';
 @import 'clouds';
+
+:root {
+	color-scheme: only light;
+}
 @import 'placeholders';
 
 body, html{
