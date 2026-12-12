@@ -1,6 +1,5 @@
 import React from 'react';
-import $ from 'jquery';
-import { Animated } from 'react-animated-css';
+import Animated from '../components/Animated.jsx';
 
 import volver from '../img/volver-btn.png'
 

@@ -1,0 +1,71 @@
+.thematic-placeholder {
+  box-sizing: border-box;
+  color: #4d4038;
+  background: #fff8e9;
+  border: 4px solid #cdbba9;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(54, 45, 38, 0.25);
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  z-index: 20;
+
+  h2 {
+    font-family: LemonBrush, sans-serif;
+    font-size: clamp(1.7rem, 3vw, 2.8rem);
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  p {
+    font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+    margin: 0;
+  }
+}
+
+.placeholder-icon {
+  display: block;
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.placeholder-close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.65rem;
+  border: 0;
+  color: #4d4038;
+  background: transparent;
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.attic-placeholder {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(90vw, 520px);
+  transform: translate(-50%, -50%);
+}
+
+.cabinet-placeholder {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  padding: 0.75rem;
+}
+
+.living-placeholder {
+  position: absolute;
+  top: 18%;
+  left: 28%;
+  width: 44%;
+  background: #f4e5bd;
+  border-color: #765b50;
+}
+
+@media (max-width: 700px) {
+  .living-placeholder {
+    left: 15%;
+    width: 70%;
+  }
+}

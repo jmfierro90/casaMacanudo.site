@@ -20,17 +20,13 @@
     }
 
     #contenedor{
-        position: relative !important;
-        margin-top: 15vh;
-
-        @media(max-height: 700px){ 
-            margin-top: 18vh;
-        }
-
-    
-        @media(min-width:1600px){
-            margin-top: 19vh;
-        }
+        position: absolute !important;
+        left: 50%;
+        bottom: 2vh;
+        width: min(82vw, 92vh, 1024px) !important;
+        aspect-ratio: 1024 / 742;
+        margin: 0 !important;
+        transform: translate(-50%, -10%);
         
         #fondo{
             position: absolute !important;

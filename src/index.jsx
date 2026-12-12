@@ -1,16 +1,15 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/css/bootstrap.css';
 import './scss/style.css'
 
-import CasaMacanudo from './casaMacanudo.js';
-import Baño from './cuartos/baño.js'
-import Living from './cuartos/living.js'
-import PlayRoom from './cuartos/playRoom.js'
-import Cocina from './cuartos/cocina.js'
-import Patio from './cuartos/patio.js'
+import CasaMacanudo from './casaMacanudo.jsx';
+import Baño from './cuartos/baño.jsx'
+import Living from './cuartos/living.jsx'
+import PlayRoom from './cuartos/playRoom.jsx'
+import Cocina from './cuartos/cocina.jsx'
+import Patio from './cuartos/patio.jsx'
 
 import doorSound from './img/doorSound.mp3'
 import doorCloseSound from './img/doorCloseSound.mp3'
@@ -96,6 +95,6 @@ class Index extends React.Component {
 	
 }
 
-ReactDOM.render(<Index />, document.getElementById('root'));
+createRoot(document.getElementById('root')).render(<Index />);
 
 

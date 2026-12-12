@@ -1,6 +1,6 @@
 import React from 'react';
-import $ from 'jquery'
-import { Animated } from 'react-animated-css';
+import Animated from '../components/Animated.jsx';
+import ThematicPlaceholder from '../components/ThematicPlaceholder.jsx';
 
 import volver from '../img/volver-btn.png'
 import flecha from '../img/flecha.png'
@@ -8,6 +8,8 @@ import flecha from '../img/flecha.png'
 import doorCloseSound from '../img/doorCloseSound.mp3'
 import pillSound from '../img/pillSound.mp3'
 import cabinetSound from '../img/cabinetSound.mp3'
+
+const portfolioImages = import.meta.glob('../img/*.png', { eager: true, import: 'default' });
 
 
 
@@ -19,6 +21,7 @@ class Baño extends React.Component {
 
 		this.state = {
 			portfolio: null,
+			portfolioError: false,
 			descrModal: false,
 			timer: true
 		};
@@ -40,7 +43,7 @@ class Baño extends React.Component {
 		doorCloseSfx.volume = 0.2
 		doorCloseSfx.play()
 
-		$(`.mirror1`).css('opacity', 1);		
+		document.querySelector('.mirror1').style.opacity = 1;		
 	}
 
 	handleVolver(){
@@ -51,7 +54,9 @@ class Baño extends React.Component {
 
 	mirrorAnim(){
 		
-		$('.mirror').css('pointer-events', "none");
+		document.querySelectorAll('.mirror').forEach((mirror) => {
+			mirror.style.pointerEvents = 'none';
+		});
 		const totalFrames = 13;
 		let frameNumber = 1;
 
@@ -59,8 +64,10 @@ class Baño extends React.Component {
 		
 		if (frameNumber <= totalFrames) {
 
-			$('.mirror').css('opacity', 0);
-			$(`.mirror${frameNumber}`).css('opacity', 1);
+			document.querySelectorAll('.mirror').forEach((mirror) => {
+				mirror.style.opacity = 0;
+			});
+			document.querySelector(`.mirror${frameNumber}`).style.opacity = 1;
 			
 
 			if (frameNumber > totalFrames) {
@@ -85,16 +92,15 @@ class Baño extends React.Component {
 
 	async consultaPortfolio(){
 		
-		const axios = require('axios');
-		let self = this
-
 		try{
-			const response = await axios.get('https://jtim-rest-app.herokuapp.com/projects')
-			self.setState({portfolio: response.data})
-			console.log(response.data)
+			const response = await fetch('https://jtim-rest-app.herokuapp.com/projects')
+			if (!response.ok) throw new Error(`HTTP ${response.status}`)
+			const portfolio = await response.json()
+			this.setState({portfolio})
 
 		} catch (error){
 			console.log(error)
+			this.setState({portfolio: [], portfolioError: true})
 		}
 
 	}
@@ -153,13 +159,18 @@ class Baño extends React.Component {
 				</div>
 
 				<div className="cabinet">
+					{this.state.portfolioError &&
+						<ThematicPlaceholder className="cabinet-placeholder" icon="🧴" title="Botiquín en reposición">
+							Los proyectos que vivían acá ya no están en línea. Estamos preparando una nueva selección.
+						</ThematicPlaceholder>
+					}
 							
 					{this.state.portfolio !== null &&
 						this.state.portfolio.map(
 							(card) =>
 							
 							<div className={card.img} onClick={() =>this.handleDescr(card.name, card.description, card.url)}>
-								<img src={require("../img/"+card.img+".png").default} alt="Pagina"  />									
+								<img src={portfolioImages[`../img/${card.img}.png`]} alt="Pagina"  />									
 							</div>
 
 						)
@@ -195,7 +206,7 @@ class Baño extends React.Component {
 							<div className="row" style={{position:"absolute",top:"0",right:"2%"}}>
 
 								<a href={this.state.itemSeleccionado.url} target="_blank" className="col-sm-6 mx-auto">
-									<span class="iconify" data-icon="akar-icons:link-chain" data-inline="false" data-width="5vh"></span>
+									<span className="iconify" data-icon="akar-icons:link-chain" data-inline="false" data-width="5vh"></span>
 								</a>
 	
 								<div className="col-sm-6 mx-auto" onClick={()=>this.setState({descrModal: false})}>

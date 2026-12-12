@@ -1,6 +1,4 @@
 import React from 'react';
-import $ from 'jquery';
-import { Animated } from 'react-animated-css';
 
 import volver from '../img/volver-btn.png'
 import note from '../img/nota.png'

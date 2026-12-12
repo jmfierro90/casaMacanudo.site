@@ -1,13 +1,11 @@
 import React from 'react';
-import { Animated } from 'react-animated-css';
-import Sound from 'react-sound';
+import Animated from './components/Animated.jsx';
+import ThematicPlaceholder from './components/ThematicPlaceholder.jsx';
 
 import fondo from './img/casaMacanudo.png'
 import auto  from './img/auto.png'
 
 import carSfx from './img/carSound.mp3'
-
-import $ from 'jquery'
 
 class CasaMacanudo extends React.Component {
 	
@@ -19,12 +17,15 @@ class CasaMacanudo extends React.Component {
         this.state = {
             carFx : false,
             macanudoPage: false,
-            tooltip:false
+            tooltip:false,
+            agencyPlaceholder:false
         };
         
         this._home = React.createRef();
         this._fondo = React.createRef();
         this.resizeObserver = null;
+        this.carAudio = null;
+        this.carTimeout = null;
 
         this.handleCar = this.handleCar.bind(this);
         this.handleAtticEnter = this.handleAtticEnter.bind(this);
@@ -52,7 +53,21 @@ class CasaMacanudo extends React.Component {
         if (this.resizeObserver) {
           this.resizeObserver.disconnect();
         }
+        this.stopCar();
       }
+
+    stopCar(){
+        if (this.carAudio) {
+            this.carAudio.pause()
+            this.carAudio.currentTime = 0
+            this.carAudio = null
+        }
+
+        if (this.carTimeout) {
+            clearTimeout(this.carTimeout)
+            this.carTimeout = null
+        }
+    }
 
     handleAtticEnter(){
         this.setState({macanudoPage:true, tooltip:true})
@@ -63,19 +78,25 @@ class CasaMacanudo extends React.Component {
     }
 
     handleCar(){
-        let car = $("#auto")
+        const car = document.getElementById("auto")
      
-        if(car.hasClass("shake")){
-            car.removeClass("shake")
+        if(car.classList.contains("shake")){
+            car.classList.remove("shake")
+            this.stopCar()
             this.setState({carFx: false})
                  
            
         }else{
-            car.addClass("shake");
+            car.classList.add("shake");
             this.setState({carFx: true})
 
-            setTimeout(() => {
-                car.removeClass("shake")
+            this.carAudio = new Audio(carSfx)
+            this.carAudio.volume = 0.3
+            this.carAudio.play()
+
+            this.carTimeout = setTimeout(() => {
+                car.classList.remove("shake")
+                this.stopCar()
                 this.setState({carFx: false})
             }, 20000);         
         }
@@ -116,9 +137,7 @@ class CasaMacanudo extends React.Component {
 
                             <div id="home" ref={this._home} className="text-center w-100 text-light p-4" style={{height:this.state.homeHeight}}>
 
-                                <a href="http://www.agenciamacanudo.com.ar/" target="_blank">
-                                    <div id="atticItem" style={{cursor:"pointer"}} onMouseEnter={this.handleAtticEnter} onMouseLeave={this.handleAtticleave}></div>
-                                </a>
+                                <div id="atticItem" style={{cursor:"pointer"}} onClick={() => this.setState({agencyPlaceholder:true})} onMouseEnter={this.handleAtticEnter} onMouseLeave={this.handleAtticleave}></div>
 
                                 <div id="bañoItem" className="p-4 house-item" onClick={this.props.irACuarto}>
                                     <h1 className="item">Baño</h1>
@@ -156,16 +175,20 @@ class CasaMacanudo extends React.Component {
                         
                     </div>
 
+                    {this.state.agencyPlaceholder &&
+                        <ThematicPlaceholder
+                            className="attic-placeholder"
+                            icon="📦"
+                            title="El altillo está en remodelación"
+                            onClose={() => this.setState({agencyPlaceholder:false})}
+                        >
+                            La antigua galería de Agencia Macanudo ya no está disponible. Muy pronto habrá nuevos trabajos para descubrir acá.
+                        </ThematicPlaceholder>
+                    }
+
                     
                     
 
-                    {this.state.carFx &&
-                    <Sound
-                        url={carSfx}
-                        playStatus={Sound.status.PLAYING}
-                        volume={30}
-                    />}
-                    
                 </Animated>
             </div>
 

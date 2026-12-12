@@ -1,6 +1,5 @@
 import React from 'react';
-import $ from 'jquery';
-import { Animated } from 'react-animated-css';
+import ThematicPlaceholder from '../components/ThematicPlaceholder.jsx';
 
 import volver from '../img/volver-btn.png'
 
@@ -35,7 +34,9 @@ class Living extends React.Component {
 				<img src={volver} width="65%" className="arrow-volver"></img>					
 			</div>
 
-			<iframe style={{marginTop:"7%", borderRadius:"8%"}} className="rounded" width= "52%" height="60%" allow="fullscreen; autoplay; encrypted-media" src="http://www.casamacanudo.com.ar/video/living.mp4"frameborder="0" allowfullscreen="true" msallowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true" allowpaymentrequest="false" referrerpolicy="unsafe-url" sandbox="allow-same-origin allow-forms allow-scripts allow-pointer-lock allow-orientation-lock allow-popups" scrolling="no"></iframe>
+			<ThematicPlaceholder className="living-placeholder" icon="📺" title="La tele está sin señal">
+				El video original del living ya no está disponible. Mientras tanto, acomodate en el sillón y recorré el resto de la casa.
+			</ThematicPlaceholder>
 
         </div>       
         )
