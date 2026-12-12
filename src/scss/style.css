@@ -4055,10 +4055,8 @@
 
 /* OBJECTS */
 .cloud {
-  background: #fff;
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(5%, #fff), to(#f1f1f1));
-  background: linear-gradient(top, #fff 5%, #f1f1f1 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fff', endColorstr='#f1f1f1',GradientType=0 );
+  background-color: #fff;
+  background-image: linear-gradient(to bottom, #fff 5%, #f1f1f1 100%);
   border-radius: 100px;
   -webkit-box-shadow: 0 8px 5px rgba(0, 0, 0, 0.1);
   box-shadow: 0 8px 5px rgba(0, 0, 0, 0.1);
@@ -4068,10 +4066,10 @@
 }
 
 .cloud:after, .cloud:before {
-  background: #fff;
+  background-color: #fff;
   content: '';
   position: absolute;
-  z-indeX: -1;
+  z-index: -1;
 }
 
 .cloud:after {
